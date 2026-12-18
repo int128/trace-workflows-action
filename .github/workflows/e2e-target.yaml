@@ -39,7 +39,7 @@ jobs:
       - run: pnpm i
       - run: pnpm build
 
-      - uses: int128/opentelemetry-collector-action@7d6d2c3dadb7100629b2defaf0fed8bfcb02f095 # v0.98.0
+      - uses: int128/opentelemetry-collector-action@4a6271d265e5f8ef166da3e4d1fee067f928d902 # v0.99.0
         with:
           readiness-probe-port: 13133
           environments: |
