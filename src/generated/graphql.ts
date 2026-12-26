@@ -28,6 +28,8 @@ export type ListStepsQueryVariables = Types.Exact<{
 export type ListStepsQuery = { __typename?: 'Query', node?:
     | { __typename: 'AddedToMergeQueueEvent' }
     | { __typename: 'AddedToProjectEvent' }
+    | { __typename: 'AddedToProjectV2Event' }
+    | { __typename: 'AddedToStackEvent' }
     | { __typename: 'App' }
     | { __typename: 'AssignedEvent' }
     | { __typename: 'AutoMergeDisabledEvent' }
@@ -40,6 +42,10 @@ export type ListStepsQuery = { __typename?: 'Query', node?:
     | { __typename: 'BaseRefDeletedEvent' }
     | { __typename: 'BaseRefForcePushedEvent' }
     | { __typename: 'Blob' }
+    | { __typename: 'BlockedByAddedEvent' }
+    | { __typename: 'BlockedByRemovedEvent' }
+    | { __typename: 'BlockingAddedEvent' }
+    | { __typename: 'BlockingRemovedEvent' }
     | { __typename: 'Bot' }
     | { __typename: 'BranchProtectionRule' }
     | { __typename: 'BypassForcePushAllowance' }
@@ -56,6 +62,7 @@ export type ListStepsQuery = { __typename?: 'Query', node?:
     | { __typename: 'Comparison' }
     | { __typename: 'ConnectedEvent' }
     | { __typename: 'ConvertToDraftEvent' }
+    | { __typename: 'ConvertedFromDraftEvent' }
     | { __typename: 'ConvertedNoteToIssueEvent' }
     | { __typename: 'ConvertedToDiscussionEvent' }
     | { __typename: 'CrossReferencedEvent' }
@@ -83,6 +90,7 @@ export type ListStepsQuery = { __typename?: 'Query', node?:
     | { __typename: 'EnterpriseServerUserAccount' }
     | { __typename: 'EnterpriseServerUserAccountEmail' }
     | { __typename: 'EnterpriseServerUserAccountsUpload' }
+    | { __typename: 'EnterpriseTeam' }
     | { __typename: 'EnterpriseUserAccount' }
     | { __typename: 'Environment' }
     | { __typename: 'ExternalIdentity' }
@@ -94,6 +102,26 @@ export type ListStepsQuery = { __typename?: 'Query', node?:
     | { __typename: 'IpAllowListEntry' }
     | { __typename: 'Issue' }
     | { __typename: 'IssueComment' }
+    | { __typename: 'IssueCommentPinnedEvent' }
+    | { __typename: 'IssueCommentUnpinnedEvent' }
+    | { __typename: 'IssueFieldAddedEvent' }
+    | { __typename: 'IssueFieldChangedEvent' }
+    | { __typename: 'IssueFieldDate' }
+    | { __typename: 'IssueFieldDateValue' }
+    | { __typename: 'IssueFieldMultiSelect' }
+    | { __typename: 'IssueFieldMultiSelectValue' }
+    | { __typename: 'IssueFieldNumber' }
+    | { __typename: 'IssueFieldNumberValue' }
+    | { __typename: 'IssueFieldRemovedEvent' }
+    | { __typename: 'IssueFieldSingleSelect' }
+    | { __typename: 'IssueFieldSingleSelectOption' }
+    | { __typename: 'IssueFieldSingleSelectValue' }
+    | { __typename: 'IssueFieldText' }
+    | { __typename: 'IssueFieldTextValue' }
+    | { __typename: 'IssueType' }
+    | { __typename: 'IssueTypeAddedEvent' }
+    | { __typename: 'IssueTypeChangedEvent' }
+    | { __typename: 'IssueTypeRemovedEvent' }
     | { __typename: 'Label' }
     | { __typename: 'LabeledEvent' }
     | { __typename: 'Language' }
@@ -154,10 +182,19 @@ export type ListStepsQuery = { __typename?: 'Query', node?:
     | { __typename: 'PackageFile' }
     | { __typename: 'PackageTag' }
     | { __typename: 'PackageVersion' }
+    | { __typename: 'ParentIssueAddedEvent' }
+    | { __typename: 'ParentIssueRemovedEvent' }
+    | { __typename: 'PendingAssigneeSuggestion' }
+    | { __typename: 'PendingCloseSuggestion' }
+    | { __typename: 'PendingFieldSuggestion' }
+    | { __typename: 'PendingLabelSuggestion' }
+    | { __typename: 'PendingTypeSuggestion' }
     | { __typename: 'PinnedDiscussion' }
     | { __typename: 'PinnedEnvironment' }
     | { __typename: 'PinnedEvent' }
     | { __typename: 'PinnedIssue' }
+    | { __typename: 'PinnedIssueComment' }
+    | { __typename: 'PlanningStatus' }
     | { __typename: 'PrivateRepositoryForkingDisableAuditEntry' }
     | { __typename: 'PrivateRepositoryForkingEnableAuditEntry' }
     | { __typename: 'Project' }
@@ -168,10 +205,13 @@ export type ListStepsQuery = { __typename?: 'Query', node?:
     | { __typename: 'ProjectV2Item' }
     | { __typename: 'ProjectV2ItemFieldDateValue' }
     | { __typename: 'ProjectV2ItemFieldIterationValue' }
+    | { __typename: 'ProjectV2ItemFieldMultiSelectValue' }
     | { __typename: 'ProjectV2ItemFieldNumberValue' }
     | { __typename: 'ProjectV2ItemFieldSingleSelectValue' }
     | { __typename: 'ProjectV2ItemFieldTextValue' }
+    | { __typename: 'ProjectV2ItemStatusChangedEvent' }
     | { __typename: 'ProjectV2IterationField' }
+    | { __typename: 'ProjectV2MultiSelectField' }
     | { __typename: 'ProjectV2SingleSelectField' }
     | { __typename: 'ProjectV2StatusUpdate' }
     | { __typename: 'ProjectV2View' }
@@ -183,9 +223,12 @@ export type ListStepsQuery = { __typename?: 'Query', node?:
     | { __typename: 'PullRequestReview' }
     | { __typename: 'PullRequestReviewComment' }
     | { __typename: 'PullRequestReviewThread' }
+    | { __typename: 'PullRequestStack' }
+    | { __typename: 'PullRequestStackEntry' }
     | { __typename: 'PullRequestThread' }
     | { __typename: 'Push' }
     | { __typename: 'PushAllowance' }
+    | { __typename: 'Query' }
     | { __typename: 'Reaction' }
     | { __typename: 'ReadyForReviewEvent' }
     | { __typename: 'Ref' }
@@ -194,6 +237,8 @@ export type ListStepsQuery = { __typename?: 'Query', node?:
     | { __typename: 'ReleaseAsset' }
     | { __typename: 'RemovedFromMergeQueueEvent' }
     | { __typename: 'RemovedFromProjectEvent' }
+    | { __typename: 'RemovedFromProjectV2Event' }
+    | { __typename: 'RemovedFromStackEvent' }
     | { __typename: 'RenamedTitleEvent' }
     | { __typename: 'ReopenedEvent' }
     | { __typename: 'RepoAccessAuditEntry' }
@@ -216,6 +261,7 @@ export type ListStepsQuery = { __typename?: 'Query', node?:
     | { __typename: 'RepoRemoveMemberAuditEntry' }
     | { __typename: 'RepoRemoveTopicAuditEntry' }
     | { __typename: 'Repository' }
+    | { __typename: 'RepositoryCustomProperty' }
     | { __typename: 'RepositoryInvitation' }
     | { __typename: 'RepositoryMigration' }
     | { __typename: 'RepositoryRule' }
@@ -241,14 +287,14 @@ export type ListStepsQuery = { __typename?: 'Query', node?:
     | { __typename: 'Status' }
     | { __typename: 'StatusCheckRollup' }
     | { __typename: 'StatusContext' }
+    | { __typename: 'SubIssueAddedEvent' }
+    | { __typename: 'SubIssueRemovedEvent' }
     | { __typename: 'SubscribedEvent' }
     | { __typename: 'Tag' }
     | { __typename: 'Team' }
     | { __typename: 'TeamAddMemberAuditEntry' }
     | { __typename: 'TeamAddRepositoryAuditEntry' }
     | { __typename: 'TeamChangeParentTeamAuditEntry' }
-    | { __typename: 'TeamDiscussion' }
-    | { __typename: 'TeamDiscussionComment' }
     | { __typename: 'TeamRemoveMemberAuditEntry' }
     | { __typename: 'TeamRemoveRepositoryAuditEntry' }
     | { __typename: 'Topic' }
@@ -264,6 +310,7 @@ export type ListStepsQuery = { __typename?: 'Query', node?:
     | { __typename: 'UserBlockedEvent' }
     | { __typename: 'UserContentEdit' }
     | { __typename: 'UserList' }
+    | { __typename: 'UserNamespaceRepository' }
     | { __typename: 'UserStatus' }
     | { __typename: 'VerifiableDomain' }
     | { __typename: 'Workflow' }
